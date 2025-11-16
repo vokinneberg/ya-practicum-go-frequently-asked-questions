@@ -115,7 +115,7 @@ func main() {
 
   Но под капотом interface в Go это пара (type, value):
 
-- Динамический тип (на какой конкретно тип интерфейс сылается)
+- Динамический тип (на какой конкретно тип интерфейс ссылается)
 - Динамическое значение (актуальные данные)
 
 ```go
@@ -196,7 +196,7 @@ fmt.Println(w == nil)
 
 <v-click>
 
-`w` не инициализщированный интерфейс, так что оба `type` и `data` равны `nil`. Это делает весь интерфейс равным `nil`.
+`w` не инициализированный интерфейс, так что оба `type` и `data` равны `nil`. Это делает весь интерфейс равным `nil`.
 
 Что можно сделать чтобы код стал выводить `false`?
 
@@ -246,17 +246,17 @@ func FanIn(ch1, ch2 <-chan int) <-chan int {
 
 ```go
 func FanOut(in <-chan int, workers int) []<-chan int {
-    outs := make([]chan int, workers, 0)
-    for i := 0; i < workers; i++ {
-        ch := make(chan int)
-        outs = append(outs, ch
-        go func(c chan<- int) {
-            for v := range in {
-                c <- v
-            }
-        }(ch)
-    }
-    return outs
+  outs := make([]<-chan int, 0, workers)
+  for i := 0; i < workers; i++ {
+    ch := make(chan int)
+    outs = append(outs, ch)
+    go func(c chan<- int) {
+      for v := range in {
+        c <- v
+      }
+    }(ch)
+  }
+  return outs
 }
 ```
 
@@ -471,8 +471,8 @@ func joinGood(items []string) string {
 **Современный подход к обработке ошибок:**
 
 - Использовать `errors.Is`, `errors.As`, `errors.Join`
-- Не сравнивать напрямую строковые значение ошибок
-- Оборачивать ошибки добовляя контекст: `fmt.Errorf("read failed: %w", err)`
+- Не сравнивать напрямую строковые значения ошибок
+- Оборачивать ошибки добавляя контекст: `fmt.Errorf("read failed: %w", err)`
 
 **Пример:**
 
@@ -525,22 +525,13 @@ layout: center
 title: 📚 Источники
 ---
 
-## 📚 Источники
-
-### Основы распределённых систем
-
-- [Designing Data-Intensive Applications](https://dataintensive.net/) - Martin Kleppmann
-- [Distributed Systems for Fun and Profit](http://book.mixu.net/distsys/) - Mikito Takada
-
-### CAP теорема и согласованность
-
-- [Brewer's CAP Theorem](https://www.ibm.com/cloud/learn/cap-theorem) - IBM Cloud Learn
-- [CAP Twelve Years Later: How the "Rules" Have Changed](https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/) - Eric Brewer
-- [Consistency in Non-Transactional Distributed Storage Systems](https://arxiv.org/abs/1512.00168) - Paolo Viotti, Marko Vukolić
-
-### Go и распределённые системы
-
-- [Cloud Native Go: Building Reliable Services in Unreliable Environments](https://a.co/d/gDIj5SJ) - Matthew A. Titmus
-- [Concurrency in Go](https://www.oreilly.com/library/view/concurrency-in-go/9781491941294/) - Katherine Cox-Buday
+- [Effective Go (официальный стиль и идиомы)](https://go.dev/doc/effective_go) - База для любого опытного разработчика: стиль, идиомы, архитектурные решения
+- [Go Code Review Comments (Google)](https://go.dev/wiki/CodeReviewComments) - Концентрат практик от команды Go. Лаконично, практично, строго
+- [Uber Go Style Guide](https://github.com/uber-go/guide) - Самый цельный индустриальный гайд: стиль, ошибки, производительность, архитектура
+- [Go Memory Model](https://go.dev/ref/mem) - Фундамент для работы с concurrency. Именно здесь описано, что *можно* и *нельзя* делать
+- [GopherCon: The Scheduler (объяснение Go runtime)](https://www.youtube.com/watch?v=YHRO5WQGh0k) - Лучший материал по планировщику Go, M:N, ворк-стиллингу и производительности
+- [High Performance Go (Dave Cheney)](https://dave.cheney.net/high-performance-go) - Утилиты анализа производительности в Go
+- [Official Profiling Guide (pprof)](https://go.dev/blog/pprof) - Профилирование CPU/Heap/Block/Mutex — must-have для production Go
+- [100 Go Mistakes and How to Avoid Them](https://100go.co/) - Лучшая “справочная” книга для Senior: реальные баги, антипаттерны, оптимизация, ошибки concurrency
 
 <PoweredBySlidev mt-10 />
