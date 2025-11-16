@@ -520,10 +520,15 @@ layout: center
 title: 🤔 Вопросы?
 ---
 
+## 🤔 Вопросы?
+
+
 ---
 layout: center
 title: 📚 Источники
 ---
+
+## 📚 Источники
 
 - [Effective Go (официальный стиль и идиомы)](https://go.dev/doc/effective_go) - База для любого опытного разработчика: стиль, идиомы, архитектурные решения
 - [Go Code Review Comments (Google)](https://go.dev/wiki/CodeReviewComments) - Концентрат практик от команды Go. Лаконично, практично, строго
